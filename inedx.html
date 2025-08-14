@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>بوابة الطاقم</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">بوابة الطاقم</div>
+      <nav class="top-actions">
+        <button id="login-btn" class="btn primary">تسجيل الدخول عبر ديسكورد</button>
+        <div id="user-chip" class="user-chip hidden">
+          <img id="user-avatar" alt="avatar" />
+          <span id="user-name"></span>
+          <form id="logout-form" method="post" action="/auth/logout">
+            <button type="submit" class="btn danger small">تسجيل الخروج</button>
+          </form>
+        </div>
+      </nav>
+
+    </header>
+
+    <main class="container">
+      <section id="welcome" class="card">
+        <h1>مرحباً بك 👋</h1>
+        <p>الدخول متاح لأعضاء السيرفر ذوي الرُّتب المخوّلة فقط.</p>
+        <ul class="hint">
+          <li>المُدخل يتم عبر OAuth2 من ديسكورد.</li>
+          <li>نقوم بالتحقق من رتبتك داخل السيرفر قبل السماح بالدخول.</li>
+        </ul>
+      </section>
+
+      <section id="dash" class="hidden">
+        <div class="tabs">
+          <button data-tab="overview" class="tab active">لوحة عامة</button>
+          <button data-tab="employee" class="tab">نِسَب الموظفين</button>
+          <button data-tab="agent" class="tab">نِسَب الوكلاء</button>
+          <button data-tab="admin" class="tab admin-only">إدارة</button>
+        </div>
+
+        <div class="tab-body">
+          <!-- نظرة عامة -->
+          <div id="tab-overview" class="tab-panel active">
+            <div class="grid">
+              <div class="card stat">
+                <h3>إجمالي المبيعات (ريال)</h3>
+                <div id="total-sar" class="big"></div>
+              </div>
+              <div class="card stat">
+                <h3>إجمالي بالدولار ($)</h3>
+                <div id="total-usd" class="big"></div>
+              </div>
+              <div class="card stat">
+                <h3>حصة الموظفين (ريال)</h3>
+                <div id="employee-sar" class="big"></div>
+              </div>
+              <div class="card stat">
+                <h3>حصة الوكلاء (ريال)</h3>
+                <div id="agent-sar" class="big"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="table-actions">
+                <input id="search" type="search" placeholder="ابحث عن منتج..." />
+                <button id="export-csv" class="btn outline admin-only">تصدير CSV</button>
+              </div>
+              <table id="products-table">
+                <thead>
+                <tr>
+                  <th>المنتج</th>
+                  <th>السعر (ريال)</th>
+                  <th>$</th>
+                  <th>أنت (30%)</th>
+                  <th>شريكك (30%)</th>
+                  <th>الوكيل (20%)</th>
+                  <th>الموظف (20%)</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- الموظفون -->
+          <div id="tab-employee" class="tab-panel">
+            <div class="card">
+              <h3>نِسَب الموظفين</h3>
+              <p>يظهر هنا مجموع حصة الموظفين فقط من كل منتج.</p>
+              <ul id="employee-list" class="pill-list"></ul>
+            </div>
+          </div>
+
+          <!-- الوكلاء -->
+          <div id="tab-agent" class="tab-panel">
+            <div class="card">
+              <h3>نِسَب الوكلاء</h3>
+              <p>يظهر هنا مجموع حصة الوكلاء فقط من كل منتج.</p>
+              <ul id="agent-list" class="pill-list"></ul>
+            </div>
+          </div>
+
+          <!-- الإدارة -->
+          <div id="tab-admin" class="tab-panel">
+            <div class="card">
+              <h3>إدارة و سجلات الدخول</h3>
+              <p class="muted">هذه الصفحة تظهر للمدراء فقط.</p>
+              <div class="table-actions">
+                <button id="refresh-logs" class="btn">تحديث السجلات</button>
+              </div>
+              <table id="logs-table">
+                <thead>
+                <tr>
+                  <th>الوقت</th>
+                  <th>المستخدم</th>
+                  <th>النوع</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© الطاقم — صُنِع بحب</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
